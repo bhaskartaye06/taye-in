@@ -1,26 +1,1074 @@
 @import "tailwindcss";
 
+/* ============================================================
+   FONTS
+   ============================================================ */
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Historia Sky";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/historia-sky.woff2") format("woff2");
+}
+
+/* ============================================================
+   DESIGN TOKENS  (1:1 with original :root)
+   ============================================================ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #fffaf6;
+  --bg-hover: #f4ede6;
+  --ink: #111;
+  --ink-2: #3f3f3f;
+  --muted: #888;
+  --line: #dcdcdc;
+  --stone: #aaa6a4;
+  --card-shadow: drop-shadow(0px 6px 5px rgba(0, 0, 0, 0.15));
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-bg-hover: var(--bg-hover);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-stone: var(--stone);
+  --font-mono: "IBM Plex Mono", ui-monospace, "Courier New", monospace;
+  --font-signature: "Historia Sky", cursive;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ============================================================
+   BASE
+   ============================================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* original had no max-width clamp on images — absolute artboard items rely on it */
+img {
+  display: block;
+  max-width: none;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px dashed #111;
+  outline-offset: 3px;
+}
+
+/* ============================================================
+   LAYOUT — exact .wrap / .pad / section rhythm from index.html
+   ============================================================ */
+.wrap {
+  max-width: 1440px;
+  margin: 0 auto;
+  position: relative;
+  width: 100%;
+}
+
+.pad {
+  padding-left: 108px;
+  padding-right: 108px;
+}
+
+section.block {
+  padding-top: 64px;
+}
+
+#cooking {
+  padding-top: 16px;
+}
+
+#cooking p {
+  line-height: normal;
+}
+
+#cooking .l1 {
+  margin-bottom: 18px;
+}
+
+#cooking .med {
+  font-weight: 500;
+}
+
+h2.sec {
+  font-size: 20px;
+  font-weight: 500;
+  margin-bottom: 24px;
+}
+
+#best {
+  padding-top: 96px;
+}
+
+.best-head {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 38px;
+}
+
+.best-head h2.sec {
+  margin-bottom: 0;
+}
+
+.best-grid {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.work-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 558px;
+  max-width: 100%;
+  flex: none;
+}
+
+.work-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  text-decoration: none;
+  transition:
+    filter 0.18s ease,
+    transform 0.18s ease;
+}
+
+.work-card:hover {
+  filter: var(--card-shadow);
+  transform: translateY(-2px);
+}
+
+.work-card .thumb {
+  width: 98px;
+  height: 98px;
+  border-radius: 8.5px;
+  object-fit: cover;
+  flex: none;
+}
+
+.work-card h3 {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--ink-2);
+  line-height: 1;
+  margin-bottom: 20px;
+}
+
+.work-card p {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--muted);
+}
+
+.mockups {
+  position: relative;
+  flex: 1;
+  height: 345px;
+}
+
+@media (max-width: 1100px) {
+  .mockups {
+    display: none;
+  }
+}
+
+.resume-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #aaa6a4;
+  border-radius: 36px;
+  padding: 8px 18px;
+  background: transparent;
+  font-size: 16px;
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    transform 0.15s ease;
+}
+
+.resume-pill:hover {
+  background: #f4ede6;
+  transform: translateY(-1px);
+}
+
+.resume-pill svg {
+  width: 15px;
+  height: 15px;
+}
+
+#other {
+  padding-top: 96px;
+}
+
+#about {
+  padding-top: 100px;
+}
+
+.about-grid {
+  display: flex;
+  gap: 56px;
+  align-items: flex-start;
+}
+
+.video-card {
+  background: var(--bg);
+  border: 1px solid #e7e7e7;
+  border-radius: 12px;
+  padding: 10px;
+  width: 454px;
+  max-width: 100%;
+  flex: none;
+  filter: var(--card-shadow);
+  position: relative;
+}
+
+.video-card .vid {
+  background: #d9d9d9;
+  border-radius: 10px;
+  height: 236px;
+  width: 100%;
+}
+
+.play-btn {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #111;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease;
+}
+
+.play-btn:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.play-btn svg {
+  width: 18px;
+  height: 18px;
+  margin-left: 3px;
+}
+
+/* Quote: absolute open mark sits in the 34px left gutter — text never overlaps it */
+.quote {
+  flex: 1;
+  position: relative;
+  padding: 18px 34px 0;
+}
+
+.quote .qm {
+  font-size: 56px;
+  line-height: 1;
+  position: absolute;
+}
+
+.quote .qm.open {
+  left: 0;
+  top: 0;
+}
+
+.quote .qm.close {
+  position: static;
+  display: block;
+  margin: 2px 0 0 190px;
+}
+
+.quote p.qt {
+  font-size: 16px;
+  line-height: 24px;
+  max-width: 538px;
+}
+
+.edu {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.edu div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.edu svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+
+.edu p {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+@media (max-width: 900px) {
+  .about-grid {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .video-card {
+    width: 100%;
+    max-width: 454px;
+  }
+
+  .quote .qm.close {
+    margin-left: 120px;
+  }
+}
+
+@media (max-width: 640px) {
+  .quote {
+    padding: 12px 24px 0;
+  }
+
+  .quote .qm {
+    font-size: 40px;
+  }
+
+  .quote .qm.close {
+    margin-left: 80px;
+  }
+}
+
+#life {
+  padding-top: 140px;
+}
+
+#chat {
+  padding-top: 0;
+  padding-bottom: 120px;
+}
+
+#chat h2 {
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: -0.8px;
+  margin-bottom: 20px;
+}
+
+.c-line {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.c-line .info {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.c-line svg.ic {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+
+.c-line p {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.copy-btn {
+  width: 24px;
+  height: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #111;
+  opacity: 0.75;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    opacity 0.15s ease,
+    transform 0.1s ease;
+}
+
+.copy-btn:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.copy-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.chat-social {
+  display: flex;
+  gap: 31px;
+  margin-top: 44px;
+}
+
+.chat-social a {
+  width: 29px;
+  height: 29px;
+  color: #111;
+  transition:
+    transform 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.chat-social a:hover {
+  transform: translateY(-2px);
+  opacity: 0.7;
+}
+
+.chat-social svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Keep the 108px gutters as long as there is room; tighten only on small screens */
+@media (max-width: 900px) {
+  .pad {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+}
+
+@media (max-width: 640px) {
+  .pad {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .best-head {
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .work-card {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .work-card .thumb {
+    width: 72px;
+    height: 72px;
+  }
+
+  #best,
+  #other {
+    padding-top: 64px;
+  }
+
+  #about {
+    padding-top: 72px;
+  }
+
+  #life {
+    padding-top: 80px;
+  }
+
+  #chat {
+    padding-bottom: 80px;
+  }
+
+  #chat h2 {
+    font-size: 28px;
+  }
+
+  .chat-social {
+    margin-top: 32px;
+  }
+}
+
+/* ============================================================
+   SCALED ARTBOARD STAGES
+   Hero (1440x832) and collage (1280x470) are absolute-positioned
+   artboards. They are scaled with a measured factor so hover
+   hit-areas stay perfectly aligned with the artwork.
+   ============================================================ */
+.stage {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%) scale(var(--stage-scale, 1));
+  transform-origin: top center;
+}
+
+/* Mobile hero: fit the dedicated 390-wide artboard to the viewport */
+@media (max-width: 767px) {
+  .hero .stage {
+    left: 50%;
+    transform: translateX(-50%) scale(var(--stage-scale, 1));
+    transform-origin: top center;
+  }
+
+  .hero-stage-wrap {
+    overflow: hidden;
+  }
+}
+
+/*
+ * Mobile copy nests inside the notepad desk-item so it inherits
+ * the same rotate(--rot) as the paper (Figma: text sits on the pad).
+ */
+.hero-mobile-copy-on-pad {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hero-mobile-copy-on-pad .signature {
+  font-size: 32px;
+  white-space: nowrap;
+  line-height: 1.05;
+}
+
+.hero-mobile-copy-on-pad .role {
+  margin-top: 6px;
+  font-size: 9px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.hero-mobile-copy-on-pad .tagline {
+  margin-top: 12px;
+  font-size: 10px;
+  line-height: 14px;
+}
+
+/* Notepad must establish a positioning context for nested copy */
+.desk-item[data-p="notepad"] {
+  position: absolute;
+}
+
+.hero-mobile-scroll {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .hero-mobile-scroll {
+    display: flex;
+    justify-content: center;
+    padding: 28px 0 24px;
+    position: relative;
+    z-index: 50;
+  }
+
+  .hero-mobile-scroll .scroll-cue {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    animation-name: bob-flow;
+  }
+}
+
+/* ============================================================
+   HERO — desk collage
+   ============================================================ */
+.desk-item {
+  position: absolute;
+  user-select: none;
+  z-index: 1;
+  transform-origin: center center;
+  transform: rotate(var(--rot, 0deg));
+  transition: transform 0.3s ease;
+}
+
+.desk-item > img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* gentle lift on the same layer; music card spins its vinyl instead */
+.desk-item:hover:not(.music-card):not(.icon-pop) {
+  transform: translateY(-8px) rotate(var(--rot, 0deg));
+}
+
+/* figma / claude / jitter tuck behind the folder, pop out on folder hover */
+.icon-pop {
+  transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(0.55) rotate(var(--rot, 0deg));
+  transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hero:has([data-p="folder"]:hover) .icon-pop,
+.hero:has(.icon-pop:hover) .icon-pop {
+  transform: translate(0, 0) scale(1) rotate(var(--rot, 0deg));
+}
+
+/* light ray: lamp "turns on" while hovered */
+[data-p="lightray"] {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none !important;
+  filter: saturate(1.35) brightness(1.02);
+}
+
+.hero:has([data-p="lamp"]:hover) [data-p="lightray"] {
+  opacity: 1;
+}
+
+[data-p="lamp"] > img {
+  transition: filter 0.35s ease;
+}
+
+[data-p="lamp"]:hover > img {
+  filter: drop-shadow(0 6px 26px rgba(255, 196, 90, 0.85)) brightness(1.06);
+}
+
+/* ---------- music player composite ---------- */
+.music-card {
+  pointer-events: auto;
+  container-type: inline-size;
+  aspect-ratio: 221.4 / 280;
+  background: #fdf7f4;
+  border: 0.76px solid #e8e6de;
+  border-radius: 9.13px;
+  box-shadow: 0px 3px 3px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+.music-card .vinyl {
+  position: absolute;
+  left: 9.28%;
+  top: 6.25%;
+  width: 81.44%;
+  animation: vspin 2s linear infinite;
+  animation-play-state: paused;
+}
+
+.music-card:hover .vinyl {
+  animation-play-state: running;
+}
+
+@keyframes vspin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.music-card .wave {
+  position: absolute;
+  left: 43.7%;
+  top: 73.2%;
+  width: 12.4%;
+  opacity: 0.8;
+}
+
+.music-card .song {
+  position: absolute;
+  top: 85.4%;
+  width: 100%;
+  text-align: center;
+  font-size: 4.81cqw;
+  color: #858585;
+}
+
+.music-card .song b {
+  font-weight: 500;
+}
+
+/* ---------- hero center copy (exact from index.html) ---------- */
+.hero-center {
+  position: absolute;
+  left: 50%;
+  top: 308px;
+  transform: translateX(-50%);
+  width: 480px;
+  text-align: center;
+  z-index: 50;
+}
+
+.signature {
+  font-family: "Historia Sky", cursive;
+  font-size: 80px;
+  line-height: 1.05;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.role {
+  font-size: 16px;
+  font-weight: 500;
+  margin-top: 22px;
+}
+
+.tagline {
+  font-size: 16px;
+  line-height: 24px;
+  margin-top: 43px;
+}
+
+.hero-social {
+  display: flex;
+  gap: 38px;
+  justify-content: center;
+  margin-top: 44px;
+}
+
+.hero-social a {
+  width: 29px;
+  height: 29px;
+  color: #111;
+  transition:
+    transform 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.hero-social a:hover {
+  transform: translateY(-2px);
+  opacity: 0.7;
+}
+
+.hero-social svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- scroll cue ---------- */
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 58px;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 50px;
+  border: 1px solid #aaa6a4;
+  border-radius: 36px;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 50;
+  animation: bob 2.4s ease-in-out infinite;
+}
+
+.scroll-cue img {
+  width: 14px;
+  height: 18px;
+  object-fit: contain;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(6px);
+  }
+}
+
+@keyframes bob-flow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+/* ============================================================
+   CARDS — shared hover lift + drop shadow
+   ============================================================ */
+.card-lift {
+  transition:
+    filter 0.18s ease,
+    transform 0.18s ease;
+}
+
+.card-lift:hover {
+  filter: var(--card-shadow);
+  transform: translateY(-2px);
+}
+
+.card-shadow {
+  filter: var(--card-shadow);
+}
+
+/* ============================================================
+   BEST WORK — mockup reveal tied to the hovered card
+   ============================================================ */
+.mock-img {
+  position: absolute;
+  opacity: 0;
+  transform: translateY(30px) scale(0.94);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+  pointer-events: none;
+}
+
+.best-grid:has(.work-col .work-card:first-child:hover) [data-mock="1"],
+.best-grid:has(.work-col .work-card:last-child:hover) [data-mock="2"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ============================================================
+   OTHER WORK — horizontal rail
+   ============================================================ */
+.other-row {
+  scrollbar-width: thin;
+  scrollbar-color: #d8d0c8 transparent;
+}
+
+/* ============================================================
+   LIFE WHILE OOO — collage
+   ============================================================ */
+.baked {
+  position: absolute;
+  transform: rotate(var(--rot, 0deg));
+  transform-origin: center center;
+  transition:
+    transform 0.25s ease,
+    filter 0.25s ease;
+}
+
+.baked:hover {
+  transform: scale(1.05) translateY(-6px) rotate(var(--rot, 0deg));
+  filter: drop-shadow(0px 10px 14px rgba(0, 0, 0, 0.18));
+  z-index: 20;
+}
+
+@media (max-width: 767px) {
+  #life .baked-cutout {
+    filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.16));
+  }
+}
+
+.ooo {
+  position: absolute;
+  left: 50%;
+  top: 118px;
+  transform: translateX(-50%);
+  text-align: center;
+  width: 125px;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.ooo .lw {
+  font-size: 16px;
+  font-weight: 500;
+  color: #5c5b5b;
+  margin-bottom: 6px;
+}
+
+.ooo .big {
+  font-size: 64px;
+  line-height: 1;
+}
+
+.ooo .sub {
+  font-size: 16px;
+  margin-top: 8px;
+}
+
+@media (max-width: 767px) {
+  .ooo .lw {
+    font-size: 14px;
+  }
+
+  .ooo .big {
+    font-size: 56px;
+  }
+
+  .ooo .sub {
+    font-size: 14px;
+  }
+}
+
+/* ============================================================
+   SOUND CONTROLS — mute chip + unlock pill (exact from index.html)
+   ============================================================ */
+#sfx-mute {
+  position: absolute;
+  z-index: 50;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #aaa6a4;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+#sfx-mute:hover {
+  background: #f4ede6;
+}
+
+#sfx-mute svg {
+  width: 17px;
+  height: 17px;
+}
+
+#sfx-mute .chip-tip {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid #aaa6a4;
+  border-radius: 36px;
+  padding: 6px 12px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s ease,
+    visibility 0.2s;
+  pointer-events: none;
+}
+
+#sfx-mute:hover .chip-tip {
+  opacity: 1;
+  visibility: visible;
+}
+
+#sound-pill {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid #aaa6a4;
+  border-radius: 36px;
+  padding: 9px 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease,
+    background 0.15s ease;
+}
+
+#sound-pill:hover {
+  background: #f4ede6;
+}
+
+#sound-pill svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+@media (hover: none) {
+  #sound-pill {
+    display: none !important;
+  }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .desk-item,
+  .icon-pop,
+  .baked {
+    transition: none;
+  }
+
+  .desk-item:hover:not(.music-card):not(.icon-pop) {
+    transform: rotate(var(--rot, 0deg));
+  }
+
+  .baked:hover {
+    transform: rotate(var(--rot, 0deg));
+  }
+
+  .icon-pop {
+    transform: rotate(var(--rot, 0deg));
+  }
+
+  .music-card .vinyl,
+  .scroll-cue {
+    animation: none;
+  }
+
+  .mock-img {
+    transition: opacity 0.35s ease;
+    transform: none;
+  }
 }
