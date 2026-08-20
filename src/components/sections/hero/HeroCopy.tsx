@@ -5,7 +5,20 @@ type HeroCopyProps = {
   variant?: "desktop" | "mobile";
 };
 
-/** Name / role / tagline. Mobile line breaks match the Figma frame. */
+/**
+ * Name / role / tagline.
+ *
+ * Mobile breaks match Figma "HomePage Mobile 4" exactly — four lines,
+ * 14px / 24px, inside a 264px box (height 96 = 4 × 24):
+ *
+ *   Designing products so
+ *   intuitive, users feel
+ *   smarter than they actually
+ *   are.
+ *
+ * The old breaks were placed after "intuitive," and "they", which then
+ * re-wrapped inside the 264px box and produced a ragged five-line block.
+ */
 export function HeroCopy({ variant = "desktop" }: HeroCopyProps) {
   const isMobile = variant === "mobile";
 
@@ -16,11 +29,13 @@ export function HeroCopy({ variant = "desktop" }: HeroCopyProps) {
       <p className="tagline">
         {isMobile ? (
           <>
-            Designing products so intuitive,
+            Designing products so
             <br />
-            users feel smarter than they
+            intuitive, users feel
             <br />
-            actually are.
+            smarter than they actually
+            <br />
+            are.
           </>
         ) : (
           <>

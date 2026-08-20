@@ -10,8 +10,10 @@ export function placementStyle(p: DeskPlacement): React.CSSProperties {
     ...(p.anchor === "l" ? { left: p.x } : { right: p.x }),
     top: p.y,
     width: p.w,
+    ...(p.h ? { height: p.h } : {}),
     zIndex: p.z,
     ["--rot" as string]: `${p.rot}deg`,
+    ...(p.flipX ? { ["--flip" as string]: "-1" } : {}),
     ...(p.iconPop
       ? {
           ["--tx" as string]: `${p.tx ?? 0}px`,

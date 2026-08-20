@@ -501,45 +501,157 @@ h2.sec {
     padding-right: 24px;
   }
 
+  /* Section titles — Figma mobile: 18px / 500 */
+  h2.sec {
+    font-size: 18px;
+    line-height: 23px;
+    margin-bottom: 20px;
+  }
+
+  /* Currently Cooking — 14px body text */
+  #cooking p {
+    font-size: 14px;
+    line-height: 24px;
+  }
+
+  #cooking .l1 {
+    margin-bottom: 0;
+  }
+
+  /* Best Work — vertical card layout */
+  #best {
+    padding-top: 48px;
+  }
+
   .best-head {
     flex-wrap: wrap;
     gap: 16px;
     margin-bottom: 24px;
   }
 
+  .best-grid {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .work-col {
+    width: 100%;
+  }
+
   .work-card {
-    padding: 16px;
-    gap: 16px;
+    flex-direction: column;
+    padding: 20px;
+    gap: 10px;
+    box-shadow: 0px 6px 10px rgba(0, 0, 0, 0.15);
   }
 
   .work-card .thumb {
-    width: 72px;
-    height: 72px;
+    width: 100%;
+    height: 165px;
+    border-radius: 8.5px;
+    object-fit: cover;
   }
 
-  #best,
+  .work-card h3 {
+    font-size: 18px;
+    line-height: 20px;
+    margin-bottom: 8px;
+  }
+
+  .work-card p {
+    font-size: 14px;
+    line-height: 24px;
+  }
+
+  .resume-pill {
+    font-size: 16px;
+  }
+
+  /* Other Work */
   #other {
-    padding-top: 64px;
+    padding-top: 48px;
   }
 
+  /* About — full-width video card, justified quote */
   #about {
-    padding-top: 72px;
+    padding-top: 48px;
   }
 
+  .about-grid {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .video-card {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .video-card .vid {
+    height: 179px;
+    border-radius: 7.58px;
+  }
+
+  .quote {
+    padding: 0;
+  }
+
+  .quote p.qt {
+    font-size: 14px;
+    line-height: 24px;
+    text-align: justify;
+  }
+
+  .quote .qm {
+    font-size: 56px;
+    line-height: 56px;
+  }
+
+  .quote .qm.open {
+    left: -6px;
+    top: -25px;
+  }
+
+  .quote .qm.close {
+    margin-left: 253px;
+    margin-top: 2px;
+  }
+
+  .edu p {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  /* Life OOO */
   #life {
     padding-top: 80px;
   }
 
+  /* Chat — centered, smaller heading */
   #chat {
     padding-bottom: 80px;
   }
 
   #chat h2 {
-    font-size: 28px;
+    font-size: 24px;
+    line-height: 31px;
+    letter-spacing: -0.02em;
+    text-align: center;
+  }
+
+  .c-line {
+    justify-content: center;
   }
 
   .chat-social {
-    margin-top: 32px;
+    margin-top: 20px;
+    justify-content: center;
+    gap: 59px;
+  }
+
+  .chat-social a {
+    width: 33px;
+    height: 33px;
   }
 }
 
@@ -571,6 +683,48 @@ h2.sec {
 }
 
 /*
+ * Mobile copy — independent unrotated layer (Figma Frame 2217).
+ * NOT nested inside notepad. Uses exact Figma coordinates.
+ */
+ .hero-mobile-copy {
+  text-align: center;
+  pointer-events: none;
+}
+ 
+.hero-mobile-copy .signature {
+  font-size: 48px;
+  line-height: 53px;
+  white-space: nowrap;
+  transform: rotate(0.49deg);
+}
+ 
+.hero-mobile-copy .role {
+  margin-top: 16px; /* Frame 2218 gap */
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+ 
+.hero-mobile-copy .tagline {
+  margin-top: 24px; /* Frame 2217 gap */
+  font-size: 14px;
+  line-height: 24px;
+  width: 264px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Mobile scroll cue inside artboard — override default absolute positioning */
+.hero-mobile-scroll-inside .scroll-cue {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  transform: none;
+  animation-name: bob-flow;
+}
+
+/*
  * Mobile copy nests inside the notepad desk-item so it inherits
  * the same rotate(--rot) as the paper (Figma: text sits on the pad).
  */
@@ -584,22 +738,21 @@ h2.sec {
 }
 
 .hero-mobile-copy-on-pad .signature {
-  font-size: 32px;
-  white-space: nowrap;
+  font-size: 42px;
+  white-space: normal;
   line-height: 1.05;
 }
 
 .hero-mobile-copy-on-pad .role {
-  margin-top: 6px;
-  font-size: 9px;
+  margin-top: 8px;
+  font-size: 11px;
   font-weight: 500;
-  white-space: nowrap;
 }
 
 .hero-mobile-copy-on-pad .tagline {
-  margin-top: 12px;
-  font-size: 10px;
-  line-height: 14px;
+  margin-top: 14px;
+  font-size: 11px;
+  line-height: 16px;
 }
 
 /* Notepad must establish a positioning context for nested copy */
@@ -887,23 +1040,15 @@ h2.sec {
    ============================================================ */
 .baked {
   position: absolute;
-  transform: rotate(var(--rot, 0deg));
-  transform-origin: center center;
   transition:
     transform 0.25s ease,
     filter 0.25s ease;
 }
 
 .baked:hover {
-  transform: scale(1.05) translateY(-6px) rotate(var(--rot, 0deg));
+  transform: scale(1.05) translateY(-6px);
   filter: drop-shadow(0px 10px 14px rgba(0, 0, 0, 0.18));
   z-index: 20;
-}
-
-@media (max-width: 767px) {
-  #life .baked-cutout {
-    filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.16));
-  }
 }
 
 .ooo {
@@ -935,16 +1080,23 @@ h2.sec {
 }
 
 @media (max-width: 767px) {
+  .ooo {
+    width: 125px;
+  }
+
   .ooo .lw {
     font-size: 14px;
+    line-height: 20px;
   }
 
   .ooo .big {
-    font-size: 56px;
+    font-size: 40px;
+    line-height: 48px;
   }
 
   .ooo .sub {
     font-size: 14px;
+    line-height: 24px;
   }
 }
 
@@ -1051,10 +1203,6 @@ h2.sec {
   }
 
   .desk-item:hover:not(.music-card):not(.icon-pop) {
-    transform: rotate(var(--rot, 0deg));
-  }
-
-  .baked:hover {
     transform: rotate(var(--rot, 0deg));
   }
 

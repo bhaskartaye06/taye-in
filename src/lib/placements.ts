@@ -17,6 +17,7 @@ export type DeskPlacement = {
   x: number;
   y: number;
   w: number;
+  h?: number;
   rot: number;
   z: number;
   src?: string;
@@ -24,6 +25,7 @@ export type DeskPlacement = {
   iconPop?: boolean;
   tx?: number;
   ty?: number;
+  flipX?: boolean;
 };
 
 /** Hero desk layout authored against a 1440×832 artboard. */
